@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 8 - Chanita Singhon | SPU ICT22567</title>
+    <!-- Google Fonts: Kanit (สำหรับหัวข้อ) & Sarabun (สำหรับเนื้อหา) -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            --spu-blue: #003566;
+            --spu-orange: #ffc300;
+            --dark-footer: #0f0f0f;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            color: #333;
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Kanit', sans-serif;
+        }
+
+        /* --- Custom Navbar --- */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 12px 0;
+            border-bottom: 3px solid var(--spu-blue);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--spu-blue) !important;
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+        }
+
+        /* --- Banner (ตามตัวอย่างอาจารย์แต่ปรับให้สวยขึ้น) --- */
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://cdn.pixabay.com/photo/2025/10/02/09/24/snail-9868046_1280.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+        }
+
+        .banner h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* --- Main Content Section --- */
+        section {
+            padding: 80px 0;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-img-top {
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.1);
+        }
+
+        .card-title {
+            color: var(--spu-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* --- Footer (High Contrast) --- */
+        footer {
+            background-color: var(--dark-footer);
+            padding: 70px 0 30px 0;
+            color: #ffffff;
+        }
+
+        .footer-brand {
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: block;
+            border-left: 4px solid var(--spu-orange);
+            padding-left: 15px;
+        }
+
+        footer p, footer li {
+            color: #e0e0e0 !important; /* สีเทาอ่อนมากทำให้อ่านง่าย */
+            font-weight: 300;
+        }
+
+        footer h5 {
+            color: var(--spu-orange) !important;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .footer-link {
+            color: #bbbbbb;
+            text-decoration: none;
+            transition: 0.3s;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .footer-link:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--spu-blue);
+            transform: scale(1.1);
+        }
+
+        /* Modal Custom Styling */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+        }
+        
+        .modal-header {
+            background-color: var(--spu-blue);
+            color: white;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar (Workshop: Collapse) -->
+    <nav class="navbar navbar-expand-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <!-- SVG Logo Fixed: รูปหกเหลี่ยมสีน้ำเงินพร้อมตัว B สีส้ม -->
+                <svg width="40" height="40" viewBox="0 0 100 100" class="me-2">
+                    <polygon points="50 3, 93 25, 93 75, 50 97, 7 75, 7 25" fill="#003566"/>
+                    <text x="50" y="65" text-anchor="middle" fill="#ffc300" font-family="Kanit" font-weight="bold" font-size="55">C</text>
+                </svg>
+                <span>CHANITA SINGHON</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar1">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div id="navbar1" class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a href="#" class="nav-link px-3 fw-bold">หน้าแรก</a></li>
+                    <li class="nav-item"><a href="#services" class="nav-link px-3">บริการ</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link px-3">ติดต่อเรา</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <!-- Workshop: Modal Trigger -->
+                        <button class="btn btn-primary rounded-pill px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#contactModal">
+                            ติดต่องาน
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner (ตามโครงสร้าง banner.html ของอาจารย์) -->
+    <header class="banner">
+        <div class="container text-center">
+            <h1 class="animate__animated animate__fadeInDown">ยินดีต้อนรับสู่ ICT22567</h1>
+            <p class="fs-4 mb-4">เว็บไซต์เรียนรู้เทคโนโลยีและนวัตกรรม โดย Chanita Singhon</p>
+            <a href="#services" class="btn btn-light btn-lg rounded-pill px-5 py-3 fw-bold shadow">เริ่มต้นใช้งาน</a>
+        </div>
+    </header>
+
+    <!-- Main Content (ตามโครงสร้าง เนื้อหาหลัก (Main Content).html ของอาจารย์) -->
+    <section id="services">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5">บริการของเรา</h2>
+                <p class="text-muted fs-5">เลือกบริการที่เหมาะกับคุณจากทีมงานมืออาชีพ มหาวิทยาลัยศรีปทุม</p>
+                <div class="mx-auto bg-primary" style="height: 4px; width: 60px; border-radius: 2px;"></div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Card 1: ไกด์นำเที่ยว -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://cdn.pixabay.com/photo/2025/10/05/07/11/candles-9874140_960_720.jpg" class="card-img-top" alt="Tour Guide">
+                        <div class="card-body text-center p-4">
+                            <h5 class="card-title">ไกด์นำเที่ยว (Tour Guide)</h5>
+                            <p class="card-text text-muted">บริการนำเที่ยวในสถานที่ท่องเที่ยวชื่อดัง พร้อมคำแนะนำจากผู้เชี่ยวชาญท้องถิ่นที่ดูแลคุณเหมือนครอบครัว</p>
+                            <button class="btn btn-primary w-100 rounded-pill mt-3" data-bs-toggle="modal" data-bs-target="#serviceModal1">ดูเพิ่มเติม</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: รับถ่ายภาพ -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://cdn.pixabay.com/photo/2022/04/21/06/44/louvre-7146800_1280.jpg" class="card-img-top" alt="Photography">
+                        <div class="card-body text-center p-4">
+                            <h5 class="card-title">รับถ่ายภาพ (Photography Services)</h5>
+                            <p class="card-text text-muted">ช่างภาพมืออาชีพ พร้อมเก็บภาพความทรงจำที่สวยงามและมีคุณภาพ ด้วยอุปกรณ์ระดับสากล</p>
+                            <button class="btn btn-primary w-100 rounded-pill mt-3" data-bs-toggle="modal" data-bs-target="#serviceModal2">ดูเพิ่มเติม</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: ตกแต่งรูปภาพ -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1496317899792-9d7dbcd928a1" class="card-img-top" alt="Photo Editing">
+                        <div class="card-body text-center p-4">
+                            <h5 class="card-title">ตกแต่งรูปภาพ (Photo Editing)</h5>
+                            <p class="card-text text-muted">ปรับแต่งและรีทัชรูปภาพให้สวยงามโดยผู้เชี่ยวชาญด้านกราฟิก เพื่อผลงานที่โดดเด่นไม่ซ้ำใคร</p>
+                            <button class="btn btn-primary w-100 rounded-pill mt-3" data-bs-toggle="modal" data-bs-target="#serviceModal3">ดูเพิ่มเติม</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (High Visibility) -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row gy-5">
+                <div class="col-lg-4">
+                    <span class="footer-brand">Creative Hub by Chanita</span>
+                    <p>มุ่งมั่นพัฒนาเว็บไซต์และงานสร้างสรรค์ดิจิทัลด้วยมาตรฐาน ICT คณะเทคโนโลยีสารสนเทศ มหาวิทยาลัยศรีปทุม (SPU)</p>
+                    <div class="mt-4">
+                        <a href="https://www.facebook.com/share/1BJpgQUjAu/?mibextid=wwXIfr" target="_blank" class="social-btn"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.instagram.com/chanita_2909?igsh=MTQ0amt2NnVrdnU5ZQ%3D%3D&utm_source=qr" target="_blank" class="social-btn"><i class="bi bi-instagram"></i></a>
+                        <a href="https://line.me/ti/p/isfa1JoKIW_" target="_blank" class="social-btn"><i class="bi bi-line"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 offset-lg-1">
+                    <h5>เมนูนำทาง</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">หน้าแรก</a></li>
+                        <li><a href="#services" class="footer-link">บริการ</a></li>
+                        <li><a href="#" class="footer-link">ผลงานนักศึกษา</a></li>
+                        <li><a href="#" class="footer-link">เกี่ยวกับ SPU</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>ข้อมูลติดต่อ</h5>
+                    <p class="mb-3"><i class="bi bi-envelope-fill text-warning me-3"></i> chanita.sin@spulive.net</p>
+                    <p class="mb-3"><i class="bi bi-telephone-fill text-warning me-3"></i> 0642619297</p>
+                    <p class="mb-3"><i class="bi bi-geo-alt-fill text-warning me-3"></i> 197/1 ถ.พหลโยธิน เขตจตุจักร กรุงเทพฯ</p>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center">
+                <p class="small mb-0 opacity-50">&copy; 2026 School of Information Technology, Sripatum University.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service Modal 1: ไกด์นำเที่ยว (ใส่ข้อมูลตามโจทย์) -->
+    <div class="modal fade" id="serviceModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">รายละเอียด: ไกด์นำเที่ยว</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="fw-bold text-primary fs-5">ไกด์นำเที่ยว</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia corrupti, dignissimos aliquid sapiente quidem autem delectus numquam doloremque odio distinctio soluta ullam porro iste voluptatem voluptatibus aperiam quos quisquam ab voluptates suscipit impedit, nemo dicta quo asperiores! Enim, vitae doloribus!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">ปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Modal 2: รับถ่ายภาพ (ใส่ข้อมูลตามโจทย์) -->
+    <div class="modal fade" id="serviceModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">รายละเอียด: รับถ่ายภาพ</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="fw-bold text-primary fs-5">รับถ่ายภาพ</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia corrupti, dignissimos aliquid sapiente quidem autem delectus numquam doloremque odio distinctio soluta ullam porro iste voluptatem voluptatibus aperiam quos quisquam ab voluptates suscipit impedit, nemo dicta quo asperiores! Enim, vitae doloribus!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">ปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Modal 3: ตกแต่งรูปภาพ (ใส่ข้อมูลตามโจทย์) -->
+    <div class="modal fade" id="serviceModal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">รายละเอียด: ตกแต่งรูปภาพ</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="fw-bold text-primary fs-5">ตกแต่งรูปภาพ</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia corrupti, dignissimos aliquid sapiente quidem autem delectus numquam doloremque odio distinctio soluta ullam porro iste voluptatem voluptatibus aperiam quos quisquam ab voluptates suscipit impedit, nemo dicta quo asperiores! Enim, vitae doloribus!</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">ปิดหน้าต่าง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal (Workshop: Modal Form) -->
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">ติดต่อเรา</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">อีเมล</label>
+                            <input type="email" class="form-control" placeholder="กรุณากรอกอีเมลของคุณ" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">หัวข้อ</label>
+                            <input type="text" class="form-control" placeholder="เสนอหัวข้องานของคุณ" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">รายละเอียด</label>
+                            <textarea class="form-control" rows="5" placeholder="ระบุรายละเอียดงานหรือข้อความของคุณที่นี่"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger rounded-pill px-4" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" form="contactForm" class="btn btn-success rounded-pill px-4">ส่งข้อมูล</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simulation of Form submission
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const modal = bootstrap.Modal.getInstance(document.getElementById('contactModal'));
+            modal.hide();
+            
+            const notification = document.createElement('div');
+            notification.style.cssText = 'position:fixed; bottom:30px; left:50%; transform:translateX(-50%); z-index:9999;';
+            notification.innerHTML = `
+                <div class="alert alert-success shadow-lg rounded-pill px-4 animate__animated animate__fadeInUp">
+                    <i class="bi bi-check-circle-fill me-2"></i> ข้อมูลของคุณถูกส่งไปยัง Boonsiri เรียบร้อยแล้ว!
+                </div>
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 4000);
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
